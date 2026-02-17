@@ -1,21 +1,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Tektur:wght@400..900&display=swap');
 
-.tektur-<uniquifier> {
-  font-family: "Tektur", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: <weight>;
-  font-style: normal;
-  font-variation-settings:
-    "wdth" 100;
+:root {
+  --body-bg: #f4f4f4;
+  --body-color: #333;
+  --section-bg: #fff;
+  --section-shadow: 0 0 10px rgba(0,0,0,0.1);
+  --heading-color: #444;
+  --heading-border: #ccc;
+  --card-bg: #fff;
+}
+
+[data-bs-theme="dark"] {
+  --body-bg: #121212;
+  --body-color: #e0e0e0;
+  --section-bg: #1e1e1e;
+  --section-shadow: 0 0 10px rgba(255,255,255,0.05);
+  --heading-color: #f0f0f0;
+  --heading-border: #444;
+  --card-bg: #2c2c2c;
 }
 
 body {
-  font-family: "Tektur", sans-serif!important;
+  font-family: "Tektur", sans-serif;
   line-height: 1.6;
   margin: 0;
   padding: 0;
-  background: #f4f4f4;
-  color: #333;
+  background: var(--body-bg);
+  color: var(--body-color);
+  transition: background-color 0.3s, color 0.3s;
 }
 
 header {
@@ -34,15 +46,16 @@ header a {
 
 section {
   padding: 20px;
-  background: #fff;
+  background: var(--section-bg);
   margin: 20px auto;
   max-width: 900px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  box-shadow: var(--section-shadow);
+  transition: background-color 0.3s, box-shadow 0.3s;
 }
 
 h2 {
-  color: #444;
-  border-bottom: 1px solid #ccc;
+  color: var(--heading-color);
+  border-bottom: 1px solid var(--heading-border);
   padding-bottom: 5px;
 }
 
@@ -57,17 +70,27 @@ footer {
   font-size: 0.9em;
 }
 
+[data-bs-theme="dark"] footer {
+  background: #222;
+  color: #ccc;
+}
+
 /* Portfolio Card Hover Effects */
 .card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
   border: none;
   border-radius: 10px;
   overflow: hidden;
+  background-color: var(--card-bg);
 }
 
 .card img {
   transition: transform 0.4s ease;
   border-bottom: 1px solid #ddd;
+}
+
+[data-bs-theme="dark"] .card img {
+  border-bottom: 1px solid #444;
 }
 
 .card:hover {
@@ -80,7 +103,7 @@ footer {
 }
 
 .card-body {
-  background-color: #fff;
+  background-color: var(--card-bg);
   padding: 15px;
 }
 
@@ -88,5 +111,18 @@ footer {
   font-size: 1.1rem;
   font-weight: 600;
   margin-bottom: 10px;
+  color: var(--heading-color);
 }
 
+#btn-back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: none;
+  z-index: 1000;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  line-height: 1;
+}
